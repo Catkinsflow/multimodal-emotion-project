@@ -1,0 +1,26 @@
+data:
+  train_csv: data/processed/train.csv
+  val_csv:   data/processed/val.csv
+  test_csv:  data/processed/test.csv
+  image_root: dataset         
+  max_length: 160
+  num_labels: 3
+
+model:
+  text_model: bert-base-uncased
+  dropout: 0.2
+
+train:
+  batch_size: 16
+  epochs: 6
+  lr: 1.0e-4
+  weight_decay: 0.01
+  mixed_precision: true
+  num_workers: 0
+
+eval:
+  batch_size: 16
+
+save:
+  out_dir: saved_models
+  best_name: baseline_fusion_best.pth

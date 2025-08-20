@@ -1,0 +1,36 @@
+data:
+  train_csv: data/processed/train.csv
+  val_csv:   data/processed/val.csv
+  test_csv:  data/processed/test.csv
+  image_root: dataset
+  max_length: 160
+  num_labels: 3
+
+eval:
+  batch_size: 16
+
+train:
+  batch_size: 16
+  epochs: 8
+  lr_text: 2.0e-5
+  lr_image: 2.0e-4
+  lr_head: 1.0e-4
+  weight_decay: 0.01
+  mixed_precision: true
+  num_workers: 0
+
+  lambda_meme: 0.2
+  meme_neutral_boost: 3.0   
+  meme_positive_boost: 1.7  
+
+save:
+  out_dir: saved_models
+  best_name: mm_emotion_gated_best.pth
+
+model:
+  text_model: bert-base-uncased
+  image_backbone: resnet18
+  txt_proj_dim: 512
+  img_proj_dim: 512
+  gate_hidden: 512
+  dropout: 0.2
